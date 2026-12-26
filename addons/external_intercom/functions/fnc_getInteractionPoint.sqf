@@ -30,6 +30,7 @@ private _customPosition = [(typeOf _vehicle), "TFAR_ExternalIntercomInteractionP
 // If there's a custom position, then don't bother calculating
 if (_customPosition isNotEqualTo "") then {
     if (_customPosition isEqualType "") then {
+        TRACE_2("Custom Position set to: %1 which is %2", _customPosition, _vehicle selectionPosition _customPosition);
         _customPosition = _vehicle selectionPosition _customPosition;
 
         if (_customPosition isNotEqualTo [0, 0, 0]) exitWith {
@@ -39,6 +40,7 @@ if (_customPosition isNotEqualTo "") then {
     };
 
     if (_customPosition isEqualType []) exitWith {
+        TRACE_1("Custom Position set to: %1", _customPosition);
         EGVAR(core,VehicleConfigCacheNamespace) setVariable [_cacheName, _customPosition];
         _customPosition;
     };

@@ -26,7 +26,8 @@ class B_APC_Tracked_01_rcws_F : B_APC_Tracked_01_base_F {
 
 class B_APC_Wheeled_01_base_F;
 class B_APC_Wheeled_01_cannon_F : B_APC_Wheeled_01_base_F {
-    TFAR_ExternalIntercomInteractionPoint[] = {0.566895,-4.39741,-0.893777};
+    TFAR_ExternalIntercomInteractionPoint = "cage_back_dst";
+    // TFAR_ExternalIntercomInteractionPoint[] = {0.566895,-4.39741,-0.893777};
 };
 
 class B_MBT_01_mlrs_base_F;
@@ -41,7 +42,8 @@ class B_MBT_01_arty_F : B_MBT_01_arty_base_F {
 
 class B_MBT_01_base_F;
 class B_MBT_01_cannon_F : B_MBT_01_base_F {
-    TFAR_ExternalIntercomInteractionPoint[] = {1.28955,-4.39827,-1.06652};
+    TFAR_ExternalIntercomInteractionPoint = "damageHide";
+    // TFAR_ExternalIntercomInteractionPoint[] = {1.28955,-4.39827,-1.06652};
 };
 
 // Vanilla CSAT

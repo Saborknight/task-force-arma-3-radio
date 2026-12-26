@@ -22,6 +22,7 @@
 */
 params ["_vehicle", "_player", "_actionParams"];
 _actionParams params [["_wireless", false, [false]]];
+TRACE_5("Connecting %1 with %2 with %3 or %4 and %5", _player, _vehicle, _actionParams, _wireless, TFAR_externalIntercomEnable);
 
 if (!alive _vehicle) exitWith {"no"};
 
@@ -44,6 +45,7 @@ if (!isNull (_externalSpeakers select 0) && !_wireless) exitWith {
 
 // Make sure we disconnect properly from any other connected vehicles & intercoms
 private _oldVehicle = _player getVariable "TFAR_ExternalIntercomVehicle";
+TRACE_3("Old Vehicle: %1 New Vehicle: %2, Player: %3", _oldVehicle, _vehicle, _player);
 if (!isNil "_oldVehicle") then {
     [_oldVehicle, _player] call TFAR_external_intercom_fnc_disconnect;
     _externalSpeakers = +(_vehicle getVariable ["TFAR_ExternalIntercomSpeakers", [objNull, []]]);
@@ -73,6 +75,7 @@ _vehicle setVariable [format ["TFAR_IntercomSlot_%1", (netId _player)], _interco
 // Because TFAR checks the "vehicle", and thinks the unit is the vehicle when it's not in a vehicle, so we manually set it
 _player setVariable [format ["TFAR_IntercomSlot_%1", (netId _player)], _intercomSlot, true];
 
+TRACE_2("Indicator finds _player's vic as being %1, and vehicle as %2", vehicle _player, _vehicle); // Check if the player is still considered inside the vehicle at this point, that may be a reason the indicator isn't showing
 (QGVAR(PhoneConnectionIndicatorRsc) call BIS_fnc_rscLayer) cutRsc [QGVAR(PhoneConnectionIndicatorRsc), "PLAIN", 0, true];
 
 private _playerEventhandlers = [];

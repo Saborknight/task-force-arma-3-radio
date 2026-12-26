@@ -37,6 +37,7 @@ if ((_externalIntercomSpeakers select 0) isEqualTo _player) then {
 
     // Kill the rope and model
     (_vehicle getVariable ["TFAR_ExternalIntercomRopeIDs", [nil, nil]]) params ["_ropeID", "_handset"];
+    TRACE_4("Disconnecting %1 from %2 with %3 using telephone: %4", _player, _vehicle, _externalIntercomSpeakers, (_vehicle getVariable ["TFAR_ExternalIntercomRopeIDs", [nil, nil]]));
     if !(isNil "_ropeID" || isNil "_handset") then {
         deleteVehicle _handset;
         ropeDestroy _ropeID;

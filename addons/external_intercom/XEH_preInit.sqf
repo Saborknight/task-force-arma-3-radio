@@ -28,10 +28,12 @@
         _vehicle = ACE_Player getVariable "TFAR_ExternalIntercomVehicle";
         if (_this > 0 && !isNil "_vehicle") then {
             private _preChangeSpeakers = +(_vehicle getVariable ["TFAR_ExternalIntercomSpeakers", [objNull, []]]);
+            TRACE_2("PreChangeSpeakers: %1 checking %2", _preChangeSpeakers, (_preChangeSpeakers select 1) find ACE_Player);
             [_vehicle, ACE_Player] call TFAR_external_intercom_fnc_disconnect;
 
             if (_this isEqualTo 2) exitWith {};
 
+            TRACE_5("Resetting Connection %1 from %2 (Speakers: %3) with %4 checking %5", ACE_player, _vehicle, _vehicle getVariable "TFAR_ExternalIntercomSpeakers", _preChangeSpeakers, (_preChangeSpeakers select 1) find ACE_Player);
             [
                 _vehicle,
                 ACE_Player,
